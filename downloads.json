@@ -1,5 +1,11 @@
 {
-  "android": {},
+  "android": {
+    "version": "1.0.0",
+    "code": 1,
+    "url": "https://github.com/initlifeinc/secretbankx-downloads/releases/download/android-v1.0.0/SecretBankX-Android-arm64.apk",
+    "sha256": "47401b1cdafcbf274636be54d39aa6a491f39f986801c83ad855d93dcc8c89d4",
+    "certificate": "ad1ae85c9d85c61ca66af10f33d006426321888707c02c1b5f1aa95e00159a5f"
+  },
   "macos": {},
   "windows": {},
   "linux": {}
