@@ -4,7 +4,7 @@
     "meta_desc": "SecretBankX Privacy Policy: how we protect your data.",
     "h1": "Privacy Policy",
     "effective_date": "January 1, 2024",
-    "updated_date": "December 5, 2026",
+    "updated_date": "December 14, 2026",
     "label_effective": "Effective Date: ",
     "label_updated": "Last Updated: ",
     "highlight": "<strong>Core commitment:</strong> SecretBankX is local-first. We do not operate a server that receives or stores your vault contents. Optional encrypted sync uses storage you select, including iCloud Drive, Files-compatible folders or HTTPS WebDAV. The provider handles its own service under its terms.",
@@ -31,7 +31,7 @@
       "<strong>Files / HTTPS WebDAV (if enabled):</strong> The App writes encrypted sync objects and attachments to your chosen folder or WebDAV server. The storage service may receive connection metadata, file metadata and the server credentials needed for access. These are not your vault master password. Provider retention and deletion are governed by that provider.",
       "<strong>Local Diagnostics:</strong> Redacted diagnostic records are stored locally, with a 30-day retention limit and a 50 MiB size limit. There is no automatic diagnostic upload. Only an export, system share or support email you explicitly initiate sends the selected file to its chosen recipient."
     ],
-    "s2_3_title": "2.3 Information Collected via the App Store",
+    "s2_3_title": "2.3 Information Collected by Distribution Channels",
     "s2_3_p1": "GitHub Releases distributes the Android APK. GitHub may process download requests and report aggregate download counts. Apple versions use the App Store. Apple may process information related to downloads, purchases, subscriptions, refunds, crash reports, and install counts according to its privacy policy. We may review aggregated, anonymized data Apple provides to improve the App, but this cannot be linked to any individual.",
     "s2_4_title": "2.4 When You Contact Us",
     "s2_4_p1": "If you contact us for support, we receive the sender details, message and any attachments you choose to send, including an optional diagnostic export. We use them to handle your request and do not sell them or use them for advertising. Review exports before sharing and do not include passwords, master passwords, recovery secrets or vault contents.",
@@ -75,14 +75,14 @@
     "meta_desc": "SecretBankX Terms of Service: your rights and restrictions when using the App.",
     "h1": "Terms of Service",
     "effective_date": "January 1, 2024",
-    "updated_date": "October 20, 2026",
+    "updated_date": "December 14, 2026",
     "label_effective": "Effective Date: ",
     "label_updated": "Last Updated: ",
     "highlight": "Please read these Terms carefully before using SecretBankX. By downloading, installing, or using the App you agree to be bound by these Terms.",
     "s1_title": "1. Acceptance of Terms",
     "s1_p1": "These Terms of Service (“Terms”) are between you and the individual developer who develops and operates SecretBankX under the {{company}} brand (“we”, “our”). {{company}} is a brand and personal website name associated with initlife.com, not an incorporated company. If you do not agree to these Terms, please do not use the App.",
     "s2_title": "2. License Grant",
-    "s2_p1": "Subject to your compliance with these Terms, we grant you a limited, non-exclusive, non-transferable, revocable license to download, install, and use the App on Apple devices you own or control, for personal, non-commercial use only.",
+    "s2_p1": "Subject to your compliance with these Terms, we grant you a limited, non-exclusive, non-transferable, revocable license to download, install, and use the App on Apple or Android devices you own or control, for personal, non-commercial use only.",
     "s2_p2": "This license does not include the right to:",
     "s2_list": [
       "Sell, rent, sublicense, or otherwise distribute the App",
@@ -91,7 +91,7 @@
       "Circumvent any security features of the App in any way"
     ],
     "s3_title": "3. App Store Terms",
-    "s3_p1": "SecretBankX is distributed through the Apple App Store. Apple App Store / StoreKit handles purchases, refunds and restoration under Apple’s terms. Four products are offered: Premium Yearly (US$2.99/year), Premium Lifetime (US$9.99 once), Family Premium Yearly (US$4.99/year), and Family Premium Lifetime (US$29.99 once). Annual subscriptions renew automatically unless cancelled at least 24 hours before the current period ends. Prices, availability and any eligible introductory offer are shown in the Apple purchase sheet for your storefront; do not rely on a fixed promotional price in these Terms. Manage or cancel subscriptions in your Apple Account settings. Personal and family products unlock the same Premium features; family products additionally support Apple Family Sharing for purchase entitlement. Family Sharing does not grant access to a vault or replace its invitation and authorization rules. In the event of a conflict, Apple’s terms prevail to the extent of that conflict.",
+    "s3_p1": "This section applies only to Apple versions distributed through the App Store. Apple App Store / StoreKit handles purchases, refunds and restoration under Apple’s terms. Four products are offered: Premium Yearly (US$2.99/year), Premium Lifetime (US$9.99 once), Family Premium Yearly (US$4.99/year), and Family Premium Lifetime (US$29.99 once). Annual subscriptions renew automatically unless cancelled at least 24 hours before the current period ends. Prices, availability and any eligible introductory offer are shown in the Apple purchase sheet for your storefront; do not rely on a fixed promotional price in these Terms. Manage or cancel subscriptions in your Apple Account settings. Personal and family products unlock the same Premium features; family products additionally support Apple Family Sharing for purchase entitlement. Family Sharing does not grant access to a vault or replace its invitation and authorization rules. In the event of a conflict, Apple’s terms prevail to the extent of that conflict.",
     "s4_title": "4. Account & Security Responsibilities",
     "s4_p1": "SecretBankX does not require a developer-hosted account. Vault features use a local account and master password. You are responsible for:",
     "s4_list": [
