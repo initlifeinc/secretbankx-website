@@ -323,6 +323,22 @@ COPY={'zh': {'nav': ['体验', '你的掌控', '方案', '常见问题'],
         'error': 'This page is out of reach.',
         'errordesc': 'The address may be incorrect. Head home to explore SecretBankX.'}}
 
+BEACON = """<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"a1a48144b2c643f2ac6b2f11e5fa63b9"}'></script>"""
+DOWNLOADS = json.loads((ROOT/'downloads.json').read_text())
+
+def download_links(lang):
+ links = []
+ platforms = {'android':'Android APK', 'macos':'macOS', 'windows':'Windows', 'linux':'Linux'}
+ for key, label in platforms.items():
+  item = DOWNLOADS.get(key)
+  if not item: continue
+  target = item['url']
+  if not re.fullmatch(r'https://github\.com/initlifeinc/secretbankx-downloads/releases/download/[\w.-]+/[\w.-]+', target):
+   raise ValueError('Invalid release URL')
+  action = '下载' if lang == 'zh' else 'Download '
+  links.append(f'<a class="button primary" href="{target}">{action}{label} ↓</a>')
+ return ''.join(links)
+
 def build(lang):
  c=COPY[lang]; prefix='/en/' if lang=='en' else '/'; other='zh' if lang=='en' else 'en'
  def url(page=''): return prefix+page
@@ -332,10 +348,18 @@ def build(lang):
  def footer(): return f'''<footer class="shell footer"><div><a class="brand" href="{url()}"><img src="/assets/app-icon.png" width="32" height="32" alt="">SecretBankX</a><p>{c['footer']}</p></div><div class="footerlinks"><a href="{url('privacy.html')}">{c['privacy']}</a><a href="{url('terms.html')}">{c['terms']}</a><a href="mailto:{EMAIL}">{c['support']}</a></div><div class="footerbottom"><span>© 2026 SecretBankX</span><a href="https://beian.miit.gov.cn/">浙ICP备14001301号-2</a><a class="publisher-brand" href="https://initlife.com/"><img src="/assets/initlife-logo.png?v=20261021-transparent" width="15" height="15" alt="InitLife IL 标志"><span>{c['brand']} ↗</span></a></div></footer>'''
  def document(title,body,page='',desc=None):
   desc=desc or c['lede']; canonical='https://secretbankx.initlife.com'+url(page)
-  return f'''<!doctype html><html lang="{'zh-Hans' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} — SecretBankX</title><meta name="description" content="{html.escape(desc)}"><meta name="theme-color" content="#f5f6f8"><meta property="og:title" content="{html.escape(title)} — SecretBankX"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="https://secretbankx.initlife.com/assets/app-icon.png"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="zh-Hans" href="https://secretbankx.initlife.com/{page}"><link rel="alternate" hreflang="en" href="https://secretbankx.initlife.com/en/{page}"><link rel="icon" href="/assets/app-icon.png"><link rel="stylesheet" href="/style.css?v=20261021-bright-rainbow"><script defer src="/site.js"></script></head><body>{header(page)}{body}{footer()}</body></html>'''
+  return f'''<!doctype html><html lang="{'zh-Hans' if lang=='zh' else 'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} — SecretBankX</title><meta name="description" content="{html.escape(desc)}"><meta name="theme-color" content="#f5f6f8"><meta property="og:title" content="{html.escape(title)} — SecretBankX"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:image" content="https://secretbankx.initlife.com/assets/app-icon.png"><link rel="canonical" href="{canonical}"><link rel="alternate" hreflang="zh-Hans" href="https://secretbankx.initlife.com/{page}"><link rel="alternate" hreflang="en" href="https://secretbankx.initlife.com/en/{page}"><link rel="icon" href="/assets/app-icon.png"><link rel="stylesheet" href="/style.css?v=20261021-bright-rainbow"><script defer src="/site.js"></script></head><body>{header(page)}{body}{footer()}{BEACON}</body></html>'''
  def row(symbol,title,sub): return f'<div class="vaultrow"><span class="itemicon">{symbol}</span><div><b>{title}</b><small>{sub}</small></div><span class="rowarrow" aria-hidden="true">↗</span></div>'
  rows=row('✳','Atlas Mail','hello@example.com')+row('◈',c['travelname'],c['travelcopy'])+row('⌘',c['recovery'],c['recoverycopy'])
- hero=f'''<section class="hero shell"><div class="herocopy"><div class="status"><i></i>{c['status']}</div><p class="eyebrow">{c['eyebrow']}</p><h1>{c['hero']}</h1><p class="lede">{c['lede']}</p><div class="actions"><a class="button primary" href="#experience">{c['explore']} <span aria-hidden="true">↗</span></a><a class="textlink" href="#plans">{c['plans']} <span aria-hidden="true">→</span></a></div><p class="platform">{c['platform']}</p></div><figure class="productstage device-stage"><div class="orb"></div><a class="mac-capture" href="/assets/app-mac-apple-light.webp" target="_blank" aria-label="{'放大查看 Mac 首页与账号详情' if lang=='zh' else 'View the native Mac account overview and details'}"><img src="/assets/app-mac-apple-light.webp" width="2400" height="1640" alt="{'Mac 原生首页：资料列表与苹果账号详情，使用演示数据' if lang=='zh' else 'Native Mac app showing an account list and Apple Account details with demo data'}"></a><a class="phone-capture" href="/assets/app-iphone-home-light.webp" target="_blank" aria-label="{'放大查看 iPhone 账号首页' if lang=='zh' else 'View the native iPhone account overview'}"><img src="/assets/app-iphone-home-light.webp" width="1206" height="2622" alt="{'iPhone 原生账号首页：与 Mac 相同的演示资料' if lang=='zh' else 'Native iPhone account overview with the same demo records as Mac'}"></a><figcaption>{'Mac 与 iPhone 原生界面' if lang=='zh' else 'Native Mac and iPhone interfaces'}</figcaption></figure></section>'''
+ downloads = download_links(lang)
+ android = DOWNLOADS.get('android')
+ platform = c['platform']
+ if android:
+  version = html.escape(android['version'])
+  verify = '校验与更新日志' if lang == 'zh' else 'Checksums and release notes'
+  release = android['url'].rsplit('/',1)[0].replace('/download/', '/tag/')
+  platform = f'Android 14+ · ARM64 · v{version} · <a href="{release}">{verify}</a>'
+ hero=f'''<section class="hero shell"><div class="herocopy"><div class="status"><i></i>{c['status']}</div><p class="eyebrow">{c['eyebrow']}</p><h1>{c['hero']}</h1><p class="lede">{c['lede']}</p><div class="actions">{downloads}<a class="{'textlink' if downloads else 'button primary'}" href="#experience">{c['explore']} <span aria-hidden="true">↗</span></a><a class="textlink" href="#plans">{c['plans']} <span aria-hidden="true">→</span></a></div><p class="platform">{platform}</p></div><figure class="productstage device-stage"><div class="orb"></div><a class="mac-capture" href="/assets/app-mac-apple-light.webp" target="_blank" aria-label="{'放大查看 Mac 首页与账号详情' if lang=='zh' else 'View the native Mac account overview and details'}"><img src="/assets/app-mac-apple-light.webp" width="2400" height="1640" alt="{'Mac 原生首页：资料列表与苹果账号详情，使用演示数据' if lang=='zh' else 'Native Mac app showing an account list and Apple Account details with demo data'}"></a><a class="phone-capture" href="/assets/app-iphone-home-light.webp" target="_blank" aria-label="{'放大查看 iPhone 账号首页' if lang=='zh' else 'View the native iPhone account overview'}"><img src="/assets/app-iphone-home-light.webp" width="1206" height="2622" alt="{'iPhone 原生账号首页：与 Mac 相同的演示资料' if lang=='zh' else 'Native iPhone account overview with the same demo records as Mac'}"></a><figcaption>{'Mac 与 iPhone 原生界面' if lang=='zh' else 'Native Mac and iPhone interfaces'}</figcaption></figure></section>'''
  uses=''.join(f'<article><span class="index">{n}</span><h3>{t}</h3><p>{d}</p></article>' for n,t,d in c['uses'])
  storage=''.join(f'<div class="storagerow"><span class="storageicon">{s}</span><div><h3>{t}</h3><p>{d}</p></div><span aria-hidden="true">↗</span></div>' for s,t,d in c['storage'])
  premium_items=''.join(f'<li>{feature}</li>' for feature in c['premiumfeatures'])
@@ -354,7 +378,7 @@ def build(lang):
          f'<p>{guide["summary"]} <a class="textlink" href="{guide_url}">{guide["link"]}</a></p></details>')
  body=f'''<main id="main">{hero}<div class="shell promises">{''.join(f'<span><b aria-hidden="true">✓</b>{r}</span>' for r in c['ribbon'])}<span class="promisenote">{c['badge']}</span></div><section class="shell section" id="experience"><div class="sectionheading"><p class="eyebrow">01 / EVERYDAY ESSENTIALS</p><h2>{c['intro']}</h2><p>{c['introcopy']}</p></div><div class="usegrid">{uses}</div><div class="access"><figure class="accessart semantic-art"><img src="/assets/illustration-migration.svg" width="760" height="620" loading="lazy" alt="{'将重要资料整理进新的文件夹' if lang=='zh' else 'Important documents finding a new home'}"></figure><div><p class="eyebrow">LESS FRICTION</p><h2>{c['access']}</h2><p>{c['accesscopy']}</p><small>{c['accessnote']}</small></div></div></section><section class="control" id="control"><div class="shell controlgrid"><div class="controlcopy"><p class="eyebrow">02 / YOUR DATA, YOUR CHOICE</p><h2>{c['control']}</h2><p>{c['controlcopy']}</p><a class="textlink" href="{url('privacy.html')}">{c['privacy']} ↗</a><div class="mini-vault" aria-hidden="true"><div class="vaultlock">◈</div><span>ENCRYPTED ON DEVICE</span><div class="vaultline"></div><div class="destinations"><span>iCloud</span><span>Files</span><span>WebDAV</span></div></div></div><div class="storage">{storage}<p class="fine">{c['syncnote']}</p></div></div></section><section class="shell recovery"><div><p class="eyebrow">A WAY BACK</p><h2>{c['restoretitle']}</h2><p>{c['restorecopy']}</p></div><ol>{''.join(f'<li><span>{i:02}</span>{s}</li>' for i,s in enumerate(c['restoresteps'],1))}</ol></section><section class="shell sharing"><div><p class="eyebrow">03 / TOGETHER, BY CHOICE</p><h2>{c['share']}</h2><p>{c['sharecopy']}</p><p class="fine">{c['sharenote']}</p></div><figure class="shareart semantic-art"><img src="/assets/illustration-sharing.svg" width="760" height="620" loading="lazy" alt="{'将一份受保护的资料交给指定的人' if lang=='zh' else 'Protected information shared with a chosen person'}"></figure></section><section class="section shell" id="plans"><div class="sectionheading"><p class="eyebrow">04 / SIMPLE CHOICES</p><h2>{c['pricing']}</h2><p>{c['pricingcopy']}</p></div><div class="pricegrid"><article class="pricecard free"><span class="tiny">ESSENTIALS</span><h3>{c['free']}</h3><p>{c['freedesc']}</p><strong class="freeamount">{c['freeprice']}</strong><ul>{''.join(f'<li>{f}</li>' for f in c['freefeatures'])}</ul></article>{prices}</div><p class="fine pricefoot">{c['pricefoot']}</p><div class="expiry"><b>{c['expiry']}</b><p>{c['expirycopy']}</p></div></section><section class="shell faq section" id="faq"><div><p class="eyebrow">GOOD TO KNOW</p><h2>{c['faq']}</h2><a class="textlink" href="mailto:{EMAIL}">{c['support']} ↗</a></div><div>{faq}</div></section><section class="closing"><div class="shell"><img src="/assets/app-icon.png" width="76" height="76" alt="SecretBankX"><p class="eyebrow">{c['status']}</p><h2>{c['closing']}</h2><p>{c['closingcopy']}</p><a class="button primary" href="mailto:{EMAIL}">{c['support']} ↗</a></div></section></main>'''
  out=ROOT/('en' if lang=='en' else '');out.mkdir(exist_ok=True)
- (out/'index.html').write_text(document('重要资料，随时在手' if lang=='zh' else 'Life’s essentials, in your hands',body),encoding='utf-8')
+ (out/'index.html').write_text(document('本地优先的密码与重要资料管理器' if lang=='zh' else 'Local-first password and personal data manager',body),encoding='utf-8')
  guide_toc = ''.join(f'<a href="#{key}">{title}</a>' for key, title, _ in guide['sections'])
  guide_sections = ''.join(
   f'<h2 id="{key}">{title}</h2>' + ''.join(f'<p>{paragraph}</p>' for paragraph in paragraphs)
@@ -402,3 +426,9 @@ def build(lang):
  body=f'<main id="main" class="shell error"><p class="eyebrow">INITLIFE / SECRETBANKX</p><h1>{c["support"]}</h1><p>{c["brand"]}</p><a class="button primary" href="mailto:{EMAIL}">{EMAIL} ↗</a></main>'
  (out/'careers.html').write_text(document(c['support'],body,'careers.html'),encoding='utf-8')
 for lang in COPY:build(lang)
+
+base = 'https://secretbankx.initlife.com/'
+pages = ['', 'privacy.html', 'terms.html', 'careers.html', REDEMPTION_PAGE]
+urls = [f'<url><loc>{base}{prefix}{page}</loc></url>' for prefix in ['', 'en/'] for page in pages]
+(ROOT/'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n')
+(ROOT/'sitemap.xml').write_text('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(urls) + '\n</urlset>\n')

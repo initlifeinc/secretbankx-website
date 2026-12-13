@@ -1,4 +1,4 @@
-/* No analytics, remote fonts, or network requests. Language preference stays here. */
+/* Language preference stays here. */
 (() => {
   const url = new URL(location.href);
   const explicit = url.searchParams.get('lang');
