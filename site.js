@@ -29,3 +29,19 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { close(); menu?.focus(); } });
   document.addEventListener('click', e => { if (!e.target.closest('.header')) close(); });
 })();
+
+// Count intentional clicks separately from GitHub asset requests. Keep the
+// anchor native so that the APK still downloads if analytics is blocked.
+function recordApkClick(event) {
+  if (!event.isTrusted || event.defaultPrevented || event.button > 1) return;
+  const frame = document.createElement('iframe');
+  frame.hidden = true;
+  frame.referrerPolicy = 'no-referrer';
+  frame.src = document.documentElement.lang === 'en' ? '/en/android-click.html' : '/android-click.html';
+  document.body.append(frame);
+  setTimeout(() => frame.remove(), 15000);
+}
+document.querySelectorAll('a[data-apk-download]').forEach(link => {
+  link.addEventListener('click', recordApkClick);
+  link.addEventListener('auxclick', recordApkClick);
+});

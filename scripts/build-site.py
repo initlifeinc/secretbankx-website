@@ -336,7 +336,8 @@ def download_links(lang):
   if not re.fullmatch(r'https://github\.com/initlifeinc/secretbankx-downloads/releases/download/[\w.-]+/[\w.-]+', target):
    raise ValueError('Invalid release URL')
   action = '下载' if lang == 'zh' else 'Download '
-  links.append(f'<a class="button primary" href="{target}">{action}{label} ↓</a>')
+  metric = ' data-apk-download' if key == 'android' else ''
+  links.append(f'<a class="button primary"{metric} href="{target}">{action}{label} ↓</a>')
  return ''.join(links)
 
 def build(lang):
@@ -425,7 +426,19 @@ def build(lang):
  # Existing public careers address becomes an honest contact page; no fictitious hiring/team claims.
  body=f'<main id="main" class="shell error"><p class="eyebrow">INITLIFE / SECRETBANKX</p><h1>{c["support"]}</h1><p>{c["brand"]}</p><a class="button primary" href="mailto:{EMAIL}">{EMAIL} ↗</a></main>'
  (out/'careers.html').write_text(document(c['support'],body,'careers.html'),encoding='utf-8')
-for lang in COPY:build(lang)
+for lang in COPY:
+ build(lang)
+ # Only a same-origin, user-initiated embed loads the analytics script.
+ out = ROOT / ('en' if lang == 'en' else '')
+ (out/'android-click.html').write_text(f"""<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<title>Android APK</title>
+<body><template>{BEACON}</template>
+<script>
+if (parent !== window && parent.location.origin === location.origin) {{
+  document.body.append(document.importNode(document.querySelector('template').content, true));
+}}
+</script>
+""", encoding='utf-8')
 
 base = 'https://secretbankx.initlife.com/'
 pages = ['', 'privacy.html', 'terms.html', 'careers.html', REDEMPTION_PAGE]
