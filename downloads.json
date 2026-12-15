@@ -6,7 +6,13 @@
     "sha256": "47401b1cdafcbf274636be54d39aa6a491f39f986801c83ad855d93dcc8c89d4",
     "certificate": "ad1ae85c9d85c61ca66af10f33d006426321888707c02c1b5f1aa95e00159a5f"
   },
-  "macos": {},
+  "macos": {
+    "version": "1.0.0",
+    "code": 13,
+    "url": "https://github.com/initlifeinc/secretbankx-downloads/releases/download/macos-v1.0.0/SecretBankX-macOS-arm64.zip",
+    "sha256": "a9f25ee5a37a4f8749580b4af3a48c8ff48786938bfcf1583059ab902e049107",
+    "teamID": "EXNSY2C737"
+  },
   "windows": {},
   "linux": {}
 }
