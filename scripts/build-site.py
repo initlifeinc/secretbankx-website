@@ -353,13 +353,18 @@ def build(lang):
  def row(symbol,title,sub): return f'<div class="vaultrow"><span class="itemicon">{symbol}</span><div><b>{title}</b><small>{sub}</small></div><span class="rowarrow" aria-hidden="true">↗</span></div>'
  rows=row('✳','Atlas Mail','hello@example.com')+row('◈',c['travelname'],c['travelcopy'])+row('⌘',c['recovery'],c['recoverycopy'])
  downloads = download_links(lang)
- android = DOWNLOADS.get('android')
- platform = c['platform']
- if android:
-  version = html.escape(android['version'])
-  verify = '校验与更新日志' if lang == 'zh' else 'Checksums and release notes'
-  release = android['url'].rsplit('/',1)[0].replace('/download/', '/tag/')
-  platform = f'Android 14+ · ARM64 · v{version} · <a href="{release}">{verify}</a>'
+ details = []
+ verify = '校验与更新日志' if lang == 'zh' else 'Checksums and release notes'
+ for key, requirement in [('android', 'Android 14+ · ARM64'), ('macos', 'macOS 26+ · Apple silicon' if lang == 'en' else 'macOS 26+ · Apple 芯片')]:
+  item = DOWNLOADS.get(key)
+  if item:
+   version = html.escape(item['version'])
+   release = item['url'].rsplit('/',1)[0].replace('/download/', '/tag/')
+   details.append(f'{requirement} · v{version} · <a href="{release}">{verify}</a>')
+  elif key == 'macos':
+   status = '暂未开放下载' if lang == 'zh' else 'Download not yet available'
+   details.append(f'{requirement} · {status}')
+ platform = '<br>'.join(details) or c['platform']
  hero=f'''<section class="hero shell"><div class="herocopy"><div class="status"><i></i>{c['status']}</div><p class="eyebrow">{c['eyebrow']}</p><h1>{c['hero']}</h1><p class="lede">{c['lede']}</p><div class="actions">{downloads}<a class="{'textlink' if downloads else 'button primary'}" href="#experience">{c['explore']} <span aria-hidden="true">↗</span></a><a class="textlink" href="#plans">{c['plans']} <span aria-hidden="true">→</span></a></div><p class="platform">{platform}</p></div><figure class="productstage device-stage"><div class="orb"></div><a class="mac-capture" href="/assets/app-mac-apple-light.webp" target="_blank" aria-label="{'放大查看 Mac 首页与账号详情' if lang=='zh' else 'View the native Mac account overview and details'}"><img src="/assets/app-mac-apple-light.webp" width="2400" height="1640" alt="{'Mac 原生首页：资料列表与苹果账号详情，使用演示数据' if lang=='zh' else 'Native Mac app showing an account list and Apple Account details with demo data'}"></a><a class="phone-capture" href="/assets/app-iphone-home-light.webp" target="_blank" aria-label="{'放大查看 iPhone 账号首页' if lang=='zh' else 'View the native iPhone account overview'}"><img src="/assets/app-iphone-home-light.webp" width="1206" height="2622" alt="{'iPhone 原生账号首页：与 Mac 相同的演示资料' if lang=='zh' else 'Native iPhone account overview with the same demo records as Mac'}"></a><figcaption>{'Mac 与 iPhone 原生界面' if lang=='zh' else 'Native Mac and iPhone interfaces'}</figcaption></figure></section>'''
  uses=''.join(f'<article><span class="index">{n}</span><h3>{t}</h3><p>{d}</p></article>' for n,t,d in c['uses'])
  storage=''.join(f'<div class="storagerow"><span class="storageicon">{s}</span><div><h3>{t}</h3><p>{d}</p></div><span aria-hidden="true">↗</span></div>' for s,t,d in c['storage'])
