@@ -4,12 +4,12 @@
     "meta_desc": "SecretBankX 隐私政策：我们如何保护你的数据。",
     "h1": "隐私政策",
     "effective_date": "2024 年 1 月 1 日",
-    "updated_date": "2026年12月14日",
+    "updated_date": "2026年12月24日",
     "label_effective": "生效日期：",
     "label_updated": "最后更新：",
     "highlight": "<strong>核心承诺：</strong>SecretBankX（支持 iOS、iPadOS、macOS、HarmonyOS 鸿蒙与 Android）优先在本地处理资料库，我们不运营接收或存储资料库内容的服务器。可选加密同步使用你自行选择的存储，包括 Apple 平台上的 iCloud Drive、兼容本地目录或 HTTPS WebDAV；服务方按其条款提供存储服务。",
     "s1_title": "1. 概述",
-    "s1_p1": "SecretBankX（覆盖 iOS、iPadOS、macOS、HarmonyOS 鸿蒙及 Android 客户端）由使用 {{company}} 品牌的个人开发者开发和运营，并关联个人网站 initlife.com。{{company}} 是品牌及网站名称，不是已成立的公司。本隐私政策中的“我们”指该个人开发者，说明其在你使用 SecretBankX 时如何处理相关信息。",
+    "s1_p1": "SecretBankX 的开发者和运营者为葛国迪（以下简称“我们”）。本隐私政策适用于 iOS、iPadOS、macOS、HarmonyOS 鸿蒙及 Android 客户端，说明我们在你使用 SecretBankX 时如何处理相关信息。",
     "s2_title": "2. 我们收集的信息",
     "s2_1_title": "2.1 我们不收集的信息",
     "s2_1_p1": "我们不会收到你的金库内容。用户主动填充、导出、加密同步及可选联网检查的边界如下：",
@@ -69,7 +69,7 @@
     "s9_title": "9. 联系我们",
     "s9_p1": "如果你对本隐私政策有任何疑问，请通过以下方式联系我们：",
     "s9_list_email": "邮件：",
-    "s9_list_dev": "开发者／运营者：使用 {{company}} 品牌的个人开发者（个人网站 initlife.com）"
+    "s9_list_dev": "开发者／运营者：葛国迪"
   },
   "terms": {
     "page_title": "服务条款",

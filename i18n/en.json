@@ -4,12 +4,12 @@
     "meta_desc": "SecretBankX Privacy Policy: how we protect your data.",
     "h1": "Privacy Policy",
     "effective_date": "January 1, 2024",
-    "updated_date": "December 14, 2026",
+    "updated_date": "December 24, 2026",
     "label_effective": "Effective Date: ",
     "label_updated": "Last Updated: ",
     "highlight": "<strong>Core commitment:</strong> SecretBankX (across iOS, iPadOS, macOS, HarmonyOS, and Android) is local-first. We do not operate a server that receives or stores your vault contents. Optional encrypted sync uses storage you select, including iCloud Drive on Apple platforms, compatible local folders, or HTTPS WebDAV. Providers handle their own services under their terms.",
     "s1_title": "1. Overview",
-    "s1_p1": "SecretBankX (covering iOS, iPadOS, macOS, HarmonyOS, and Android clients) is developed and operated by an individual developer under the {{company}} brand, associated with the personal website initlife.com. {{company}} is a brand and website name, not an incorporated company. In this Privacy Policy, “we” and “our” refer to that individual developer.",
+    "s1_p1": "葛国迪 (Guodi Ge) develops and operates SecretBankX. In this Privacy Policy, “we” and “our” refer to Guodi Ge. This policy explains how we handle information when you use SecretBankX on iOS, iPadOS, macOS, HarmonyOS, or Android.",
     "s2_title": "2. Information We Collect",
     "s2_1_title": "2.1 Information We Do Not Collect",
     "s2_1_p1": "We do not receive your vault contents. Explicit AutoFill, export, encrypted sync, and optional network checks have the boundaries described below:",
@@ -69,7 +69,7 @@
     "s9_title": "9. Contact Us",
     "s9_p1": "If you have any questions about this Privacy Policy, please contact us:",
     "s9_list_email": "Email: ",
-    "s9_list_dev": "Developer/operator: the individual developer behind the {{company}} brand (initlife.com)"
+    "s9_list_dev": "Developer/operator: 葛国迪 (Guodi Ge)"
   },
   "terms": {
     "page_title": "Terms of Service",
