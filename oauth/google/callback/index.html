@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>SecretBankX — Google Drive OAuth Callback</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      background: #f5f6f8;
+      color: #16181d;
+    }
+    main {
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      border: 1px solid #e2e5ea;
+      border-radius: 16px;
+      padding: 32px 28px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    p {
+      margin: 0 0 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #464c59;
+    }
+    hr {
+      border: 0;
+      border-top: 1px solid #e8eaef;
+      margin: 20px 0;
+    }
+    a {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 14px;
+      color: #0b66ff;
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0e1014; color: #f2f4f8; }
+      main { background: #181b22; border-color: #2b303c; box-shadow: none; }
+      p { color: #b7becb; }
+      hr { border-top-color: #2b303c; }
+      a { color: #66a3ff; }
+    }
+  </style>
+  <script>
+    if (window.location.search || window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  </script>
+</head>
+<body>
+  <main>
+    <h1>SecretBankX · Google Drive 授权回调</h1>
+    <p>此地址用于 HarmonyOS 版 SecretBankX 的 Google Drive OAuth 授权回跳。本页面不加载任何统计脚本，也不会收集或上传授权参数。</p>
+    <p>如果浏览器直接打开了此页面，请返回 SecretBankX 应用继续操作；如多次未能自动拉起应用，请确认系统「默认应用 / 应用链接」中已允许 SecretBankX 打开 secretbankx.initlife.com 链接。</p>
+    <hr>
+    <p><strong>Google Drive OAuth Callback</strong></p>
+    <p>This endpoint receives the OAuth redirect for SecretBankX on HarmonyOS. No analytics scripts are loaded here, and no authorization parameters are collected or transmitted.</p>
+    <p>If this page opened in your browser, please return to SecretBankX. If automatic handoff does not happen, verify that App Linking for secretbankx.initlife.com is enabled for SecretBankX in system settings.</p>
+    <a href="https://secretbankx.initlife.com/">返回 SecretBankX 官网 / Back to SecretBankX ↗</a>
+  </main>
+</body>
+</html>
