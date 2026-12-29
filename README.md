@@ -1,6 +1,6 @@
 # SecretBankX website
 
-Bilingual, dependency-free static website. Chinese pages live at `/`, English at `/en/`; `/privacy.html` and `/terms.html` remain stable. The retired `/careers.html` is a contact page. Product images are original native App captures from isolated synthetic demo runs, with provenance in `evidence/native-assets.json`. Page composition uses CSS frames and shadows without changing screenshot pixels (lossless WebP encoding is verified pixel-identical).
+Bilingual, dependency-free static website. Chinese pages live at `/`, English at `/en/`; `/privacy.html` and `/terms.html` remain stable. The retired `/careers.html` is a contact page. Product images are original native App captures from isolated synthetic demo runs, with provenance in `evidence/native-assets.json`. The homepage serves lossy WebP images at quality 85 with the original dimensions and alpha channel. CSS adds frames and shadows. The original PNGs are kept locally in `evidence/native-runtime/`.
 
 ## Local review
 

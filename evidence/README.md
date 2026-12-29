@@ -108,3 +108,9 @@ iPhone 改用同一份合成资料导入后的账号首页，原图 `native-runt
 用户已审阅并明确授权：在 SBX 工程沉淀截图文档与 skill 后，提交并发布官网。此前“待批准／未授权发布”的描述是历史边界，本次已获得发布授权。只发布官网，不提交 App 审核或发布 App。GitHub API 当前核实仍为 main 根目录 legacy Pages，远端 origin 是 GitHub，不是 GitLab。最终部署与公网读回信息见发布结果记录。
 
 发布前完整验证：30 个中英文页面／视口组合及语言切换、导航、FAQ、404、键盘与减少动态效果全部通过。素材逐 RGBA 通道复核后，为 Mac WebP 补上 `exact=True`，保留透明圆角下不可见的 RGB 值，保证原图与解码素材所有通道一致；可见界面未重绘。截图 skill 与脚本验证通过。
+
+### 2026-12-28 首页截图压缩
+
+第 1 轮，审查 32efe80 至本地两张 WebP 差异，检查至验证约 67 秒。新增有效问题 0，未决 0。[iPhone](../assets/app-iphone-home-light.webp) 从 751564 降至 89640 字节，[Mac](../assets/app-mac-apple-light.webp) 从 807888 降至 86806 字节。使用 cwebp -sharp_yuv -m 6 -q 85 有损编码，整体 PSNR 分别为 49.96 和 51.28 dB。webpinfo 和 dwebp 解码通过，与原版对比尺寸及逐像素透明度一致。[中文](../index.html)和[英文](../en/index.html)首页的图片尺寸、路径及放大链接断言通过。仅本地验证。
+
+第 2 轮，审查 890610e 至待发布差异，约 50 秒。新增有效问题 1，压缩后[素材清单](native-assets.json)与[网站说明](../README.md)仍指向旧哈希和无损编码，已修正，未决 0。核对原始 PNG 和 WebP 的 SHA-256，确认发布分支[中文](../index.html)及[英文](../en/index.html)首页均引用相同的两张图并保留放大链接。
