@@ -158,7 +158,6 @@ COPY={'zh': {'nav': ['体验', '你的掌控', '方案', '常见问题'],
         'brand': 'InitLife 个人品牌出品',
         'footer': '为重要资料，留一份安心。',
         'draft': '隐私与使用约定',
-        'updated': '更新于 2026 年 12 月 14 日',
         'toc': '本页目录',
         'home': '返回首页',
         'error': '这一页，暂时没找到。',
@@ -315,7 +314,6 @@ COPY={'zh': {'nav': ['体验', '你的掌控', '方案', '常见问题'],
         'brand': 'An InitLife personal brand project',
         'footer': 'A little peace of mind for what matters.',
         'draft': 'Privacy and use',
-        'updated': 'Updated December 14, 2026',
         'toc': 'On this page',
         'home': 'Back to home',
         'error': 'This page is out of reach.',
@@ -421,7 +419,7 @@ def build(lang):
    supplement=(f'<h2>{c["expiry"]}</h2><p>{c["expirycopy"]}</p><p>{c["pricefoot"]}</p>')
    sections+=supplement
   toc_html=''.join('<a href="#'+k+'">'+v+'</a>' for k,v in toc)
-  updated = p["label_updated"] + p["updated_date"] if page == "privacy" else c["updated"]
+  updated = p["label_updated"] + p["updated_date"] if page == "privacy" else (("更新于 " if lang == "zh" else "Updated ") + p["updated_date"])
   body=f'<main id="main" class="shell document"><div class="documenthead"><p class="eyebrow">{c["draft"]}</p><h1>{c[page]}</h1><p>{updated}</p></div><div class="documentgrid"><aside class="toc"><b>{c["toc"]}</b>{toc_html}</aside><article class="documentbody"><div class="policyhighlight">{p["highlight"]}</div>{sections}</article></div></main>'
   (out/f'{page}.html').write_text(document(c[page],body,f'{page}.html',p['meta_desc']),encoding='utf-8')
  body=f'<main id="main" class="shell error"><p class="eyebrow">404</p><h1>{c["error"]}</h1><p>{c["errordesc"]}</p><a class="button primary" href="{url()}">{c["home"]} →</a></main>'
