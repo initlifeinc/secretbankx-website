@@ -59,3 +59,11 @@ body{font-size:var(--copy-size);line-height:1.8}
 .plan-title{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:15px 0}.plan-title h3{margin:0}.limited-price{display:inline-block;max-width:100%;padding:4px 10px;border-radius:999px;background:#eef1fc;color:#4a55a1;font-size:13px;font-weight:650;line-height:1.6}
 @media(forced-colors:active){.pricecard>p.family-entitlement{background:none;-webkit-text-fill-color:CanvasText;color:CanvasText}}
 @media print{.pricecard>p.family-entitlement{background:none;-webkit-text-fill-color:#325b83;color:#325b83}}
+
+.mobile-offer{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:32px;padding:28px 32px;background:#eff6ff;border:1px solid #bfd7f7;border-radius:24px}
+.mobile-offer h3{font-size:20px;line-height:1.4}
+.mobile-offer p{margin:6px 0 0;font-size:14px;line-height:1.65;color:#344256}
+.mobile-offer div:last-child{text-align:right}
+.mobile-offer strong{color:#1259ac;font-size:24px;line-height:1.35}
+.mobile-offer+.pricegrid{margin-top:18px}
+@media(max-width:900px){.mobile-offer{display:grid;gap:16px;padding:24px}.mobile-offer div:last-child{text-align:left}}

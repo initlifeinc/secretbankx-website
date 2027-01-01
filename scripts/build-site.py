@@ -109,7 +109,7 @@ COPY={'zh': {'nav': ['体验', '你的掌控', '方案', '常见问题'],
         'sharenote': 'Apple 家人共享的是购买权益，不会自动共享资料库。资料访问需要独立邀请与授权。',
         'roles': ['拥有者', '编辑者', '查看者'],
         'pricing': '基础安全，始终免费。<br>进阶功能，按需选择。',
-        'pricingcopy': '<strong>鸿蒙和 Android</strong> 已上线的高级功能限时免费，无需订阅。<br><strong>Apple 平台</strong> 可选年付或买断。个人版与家庭版功能相同，家庭版支持 Apple 家人共享。',
+        'pricingcopy': '不同平台的高级功能和价格有所不同。',
         'free': '免费基础版',
         'freeprice': '免费',
         'freedesc': '安全地开始，也能自由离开。',
@@ -244,7 +244,7 @@ COPY={'zh': {'nav': ['体验', '你的掌控', '方案', '常见问题'],
                      'separate invitation and authorization.',
         'roles': ['Owner', 'Editor', 'Viewer'],
         'pricing': 'Basic security. Always free.<br>More, when you need it.',
-        'pricingcopy': '<strong>HarmonyOS and Android</strong> include available Premium features free for a limited time. No subscription is required.<br><strong>On Apple devices</strong>, choose yearly or lifetime access. Personal and Family include the same features. Family also supports Apple Family Sharing.',
+        'pricingcopy': 'Premium features and prices vary by platform.',
         'free': 'Free essentials',
         'freeprice': 'Free',
         'freedesc': 'Start safely. Leave freely.',
@@ -365,6 +365,20 @@ def build(lang):
  uses=''.join(f'<article><span class="index">{n}</span><h3>{t}</h3><p>{d}</p></article>' for n,t,d in c['uses'])
  storage=''.join(f'<div class="storagerow"><span class="storageicon">{s}</span><div><h3>{t}</h3><p>{d}</p></div><span aria-hidden="true">↗</span></div>' for s,t,d in c['storage'])
  premium_items=''.join(f'<li>{feature}</li>' for feature in c['premiumfeatures'])
+ # Mainland China regular prices in CNY, shared by both mobile stores.
+ annual, lifetime = 6, 16
+ if lang == 'zh':
+  mobile_title = '鸿蒙和 Android · 个人高级版'
+  mobile_offer = '活动期间免费'
+  mobile_note = '当前无需订阅，活动结束后不会自动扣费。'
+  mobile_rates = f'中国大陆常规价　¥{annual}/年 · ¥{lifetime} 买断'
+ else:
+  mobile_title = 'HarmonyOS and Android · Personal Premium'
+  mobile_offer = 'Free during the promotion'
+  mobile_note = 'No subscription required. No automatic charge when the offer ends.'
+  mobile_rates = f'Regular prices in mainland China: CN¥{annual}/year or CN¥{lifetime} for lifetime access'
+ mobile = (f'<article class="mobile-offer"><div><h3>{mobile_title}</h3><p>{mobile_note}</p></div>'
+           f'<div><strong>{mobile_offer}</strong><p>{mobile_rates}</p></div></article>')
  prices=''
  regional_prices=PRICES[lang]
  currency=regional_prices['currency']
@@ -378,7 +392,7 @@ def build(lang):
  guide_url = url(REDEMPTION_PAGE)
  faq += (f'<details><summary>{guide["question"]}<span aria-hidden="true">+</span></summary>'
          f'<p>{guide["summary"]} <a class="textlink" href="{guide_url}">{guide["link"]}</a></p></details>')
- body=f'''<main id="main">{hero}<div class="shell promises">{''.join(f'<span><b aria-hidden="true">✓</b>{r}</span>' for r in c['ribbon'])}<span class="promisenote">{c['badge']}</span></div><section class="shell section" id="experience"><div class="sectionheading"><p class="eyebrow">01 / EVERYDAY ESSENTIALS</p><h2>{c['intro']}</h2><p>{c['introcopy']}</p></div><div class="usegrid">{uses}</div><div class="access"><figure class="accessart semantic-art"><img src="/assets/illustration-migration.svg" width="760" height="620" loading="lazy" alt="{'将重要资料整理进新的文件夹' if lang=='zh' else 'Important documents finding a new home'}"></figure><div><p class="eyebrow">LESS FRICTION</p><h2>{c['access']}</h2><p>{c['accesscopy']}</p><small>{c['accessnote']}</small></div></div></section><section class="control" id="control"><div class="shell controlgrid"><div class="controlcopy"><p class="eyebrow">02 / YOUR DATA, YOUR CHOICE</p><h2>{c['control']}</h2><p>{c['controlcopy']}</p><a class="textlink" href="{url('privacy.html')}">{c['privacy']} ↗</a><div class="mini-vault" aria-hidden="true"><div class="vaultlock">◈</div><span>ENCRYPTED ON DEVICE</span><div class="vaultline"></div><div class="destinations"><span>iCloud</span><span>Files</span><span>WebDAV</span></div></div></div><div class="storage">{storage}<p class="fine">{c['syncnote']}</p></div></div></section><section class="shell recovery"><div><p class="eyebrow">A WAY BACK</p><h2>{c['restoretitle']}</h2><p>{c['restorecopy']}</p></div><ol>{''.join(f'<li><span>{i:02}</span>{s}</li>' for i,s in enumerate(c['restoresteps'],1))}</ol></section><section class="shell sharing"><div><p class="eyebrow">03 / TOGETHER, BY CHOICE</p><h2>{c['share']}</h2><p>{c['sharecopy']}</p><p class="fine">{c['sharenote']}</p></div><figure class="shareart semantic-art"><img src="/assets/illustration-sharing.svg" width="760" height="620" loading="lazy" alt="{'将一份受保护的资料交给指定的人' if lang=='zh' else 'Protected information shared with a chosen person'}"></figure></section><section class="section shell" id="plans"><div class="sectionheading"><p class="eyebrow">04 / SIMPLE CHOICES</p><h2>{c['pricing']}</h2><p>{c['pricingcopy']}</p></div><div class="pricegrid"><article class="pricecard free"><span class="tiny">ESSENTIALS</span><h3>{c['free']}</h3><p>{c['freedesc']}</p><strong class="freeamount">{c['freeprice']}</strong><ul>{''.join(f'<li>{f}</li>' for f in c['freefeatures'])}</ul></article>{prices}</div><p class="fine pricefoot">{c['pricefoot']}</p><div class="expiry"><b>{c['expiry']}</b><p>{c['expirycopy']}</p></div></section><section class="shell faq section" id="faq"><div><p class="eyebrow">GOOD TO KNOW</p><h2>{c['faq']}</h2><a class="textlink" href="mailto:{EMAIL}">{c['support']} ↗</a></div><div>{faq}</div></section><section class="closing"><div class="shell"><img src="/assets/app-icon.png" width="76" height="76" alt="SecretBankX"><p class="eyebrow">{c['status']}</p><h2>{c['closing']}</h2><p>{c['closingcopy']}</p><a class="button primary" href="mailto:{EMAIL}">{c['support']} ↗</a></div></section></main>'''
+ body=f'''<main id="main">{hero}<div class="shell promises">{''.join(f'<span><b aria-hidden="true">✓</b>{r}</span>' for r in c['ribbon'])}<span class="promisenote">{c['badge']}</span></div><section class="shell section" id="experience"><div class="sectionheading"><p class="eyebrow">01 / EVERYDAY ESSENTIALS</p><h2>{c['intro']}</h2><p>{c['introcopy']}</p></div><div class="usegrid">{uses}</div><div class="access"><figure class="accessart semantic-art"><img src="/assets/illustration-migration.svg" width="760" height="620" loading="lazy" alt="{'将重要资料整理进新的文件夹' if lang=='zh' else 'Important documents finding a new home'}"></figure><div><p class="eyebrow">LESS FRICTION</p><h2>{c['access']}</h2><p>{c['accesscopy']}</p><small>{c['accessnote']}</small></div></div></section><section class="control" id="control"><div class="shell controlgrid"><div class="controlcopy"><p class="eyebrow">02 / YOUR DATA, YOUR CHOICE</p><h2>{c['control']}</h2><p>{c['controlcopy']}</p><a class="textlink" href="{url('privacy.html')}">{c['privacy']} ↗</a><div class="mini-vault" aria-hidden="true"><div class="vaultlock">◈</div><span>ENCRYPTED ON DEVICE</span><div class="vaultline"></div><div class="destinations"><span>iCloud</span><span>Files</span><span>WebDAV</span></div></div></div><div class="storage">{storage}<p class="fine">{c['syncnote']}</p></div></div></section><section class="shell recovery"><div><p class="eyebrow">A WAY BACK</p><h2>{c['restoretitle']}</h2><p>{c['restorecopy']}</p></div><ol>{''.join(f'<li><span>{i:02}</span>{s}</li>' for i,s in enumerate(c['restoresteps'],1))}</ol></section><section class="shell sharing"><div><p class="eyebrow">03 / TOGETHER, BY CHOICE</p><h2>{c['share']}</h2><p>{c['sharecopy']}</p><p class="fine">{c['sharenote']}</p></div><figure class="shareart semantic-art"><img src="/assets/illustration-sharing.svg" width="760" height="620" loading="lazy" alt="{'将一份受保护的资料交给指定的人' if lang=='zh' else 'Protected information shared with a chosen person'}"></figure></section><section class="section shell" id="plans"><div class="sectionheading"><p class="eyebrow">04 / SIMPLE CHOICES</p><h2>{c['pricing']}</h2><p>{c['pricingcopy']}</p></div>{mobile}<div class="pricegrid"><article class="pricecard free"><span class="tiny">ESSENTIALS</span><h3>{c['free']}</h3><p>{c['freedesc']}</p><strong class="freeamount">{c['freeprice']}</strong><ul>{''.join(f'<li>{f}</li>' for f in c['freefeatures'])}</ul></article>{prices}</div><p class="fine pricefoot">{c['pricefoot']}</p><div class="expiry"><b>{c['expiry']}</b><p>{c['expirycopy']}</p></div></section><section class="shell faq section" id="faq"><div><p class="eyebrow">GOOD TO KNOW</p><h2>{c['faq']}</h2><a class="textlink" href="mailto:{EMAIL}">{c['support']} ↗</a></div><div>{faq}</div></section><section class="closing"><div class="shell"><img src="/assets/app-icon.png" width="76" height="76" alt="SecretBankX"><p class="eyebrow">{c['status']}</p><h2>{c['closing']}</h2><p>{c['closingcopy']}</p><a class="button primary" href="mailto:{EMAIL}">{c['support']} ↗</a></div></section></main>'''
  out=ROOT/('en' if lang=='en' else '');out.mkdir(exist_ok=True)
  (out/'index.html').write_text(document('本地优先的密码与重要资料管理器' if lang=='zh' else 'Local-first password and personal data manager',body),encoding='utf-8')
  guide_toc = ''.join(f'<a href="#{key}">{title}</a>' for key, title, _ in guide['sections'])
