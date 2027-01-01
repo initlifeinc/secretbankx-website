@@ -109,7 +109,7 @@ COPY={'zh': {'nav': ['体验', '你的掌控', '方案', '常见问题'],
         'sharenote': 'Apple 家人共享的是购买权益，不会自动共享资料库。资料访问需要独立邀请与授权。',
         'roles': ['拥有者', '编辑者', '查看者'],
         'pricing': '基础安全，始终免费。<br>进阶功能，按需选择。',
-        'pricingcopy': '个人与家庭高级版功能相同。选择年付或买断，选择只为自己购买或与符合条件的 Apple 家人共用购买权益。',
+        'pricingcopy': '<strong>鸿蒙和 Android</strong> 已上线的高级功能限时免费，无需订阅。<br><strong>Apple 平台</strong> 可选年付或买断。个人版与家庭版功能相同，家庭版支持 Apple 家人共享。',
         'free': '免费基础版',
         'freeprice': '免费',
         'freedesc': '安全地开始，也能自由离开。',
@@ -119,7 +119,7 @@ COPY={'zh': {'nav': ['体验', '你的掌控', '方案', '常见问题'],
                          '接受邀请，按授权参与已有共享库'],
         'premium': '高级版共同功能',
         'includesfree': '包含免费版全部功能，另享：',
-        'limitedprice': '限时价格',
+        'storelabel': 'App Store',
         'premiumfeatures': ['高级生成、自定义模板与密码历史', '新增附件、手动已知密码泄露检查', '新建共享库与邀请成员'],
         'personalplan': '个人高级版',
         'familyplan': '家庭高级版',
@@ -129,7 +129,7 @@ COPY={'zh': {'nav': ['体验', '你的掌控', '方案', '常见问题'],
         'once': '一次性买断',
         'yearly': '年付',
         'lifetime': '买断',
-        'pricefoot': '以上为中国大陆地区人民币售价。其他地区价格可能不同，实际价格、优惠与可用性以 Apple 购买确认页为准。年付自动续订，可在 Apple '
+        'pricefoot': '以上为中国大陆 App Store 人民币参考价格。其他地区价格可能不同，实际价格、优惠与可用性以 Apple 购买确认页为准。年付自动续订，可在 Apple '
                      '账号设置中管理或取消。',
         'expiry': '到期也保留你的资料。',
         'expirycopy': '订阅到期或家人共享权益消失，不删除已有资料，不阻止读取、同步、导出、恢复、退出及必要安全维护；仅限制新增付费操作。',
@@ -245,9 +245,7 @@ COPY={'zh': {'nav': ['体验', '你的掌控', '方案', '常见问题'],
                      'separate invitation and authorization.',
         'roles': ['Owner', 'Editor', 'Viewer'],
         'pricing': 'Basic security. Always free.<br>More, when you need it.',
-        'pricingcopy': 'Personal and Family Premium have the same features. Choose yearly or '
-                       'lifetime, for yourself or for eligible family members through Apple Family '
-                       'Sharing.',
+        'pricingcopy': '<strong>HarmonyOS and Android</strong> include available Premium features free for a limited time. No subscription is required.<br><strong>On Apple devices</strong>, choose yearly or lifetime access. Personal and Family include the same features. Family also supports Apple Family Sharing.',
         'free': 'Free essentials',
         'freeprice': 'Free',
         'freedesc': 'Start safely. Leave freely.',
@@ -257,7 +255,7 @@ COPY={'zh': {'nav': ['体验', '你的掌控', '方案', '常见问题'],
                          'Join existing shared vaults within your permissions'],
         'premium': 'Included in both Premium plans',
         'includesfree': 'Everything in Free, plus:',
-        'limitedprice': 'Limited-time pricing',
+        'storelabel': 'App Store',
         'premiumfeatures': ['Advanced generation, custom templates and password history',
                             'Add attachments and manually check known password exposure',
                             'Create shared vaults and invite members'],
@@ -270,7 +268,7 @@ COPY={'zh': {'nav': ['体验', '你的掌控', '方案', '常见问题'],
         'once': 'one-time purchase',
         'yearly': 'Yearly',
         'lifetime': 'Lifetime',
-        'pricefoot': 'US base prices in USD, not worldwide prices. Products, local prices, offers '
+        'pricefoot': 'Reference prices for the US App Store are in USD. Products, local prices, offers '
                      'and availability are shown in Apple’s purchase sheet. Yearly subscriptions '
                      'renew automatically; manage or cancel them in Apple Account settings.',
         'expiry': 'Your information stays yours.',
@@ -376,7 +374,7 @@ def build(lang):
   family_plan = name == c["familyplan"]
   card_class = "pricecard family-plan" if family_plan else "pricecard"
   desc_class = ' class="family-entitlement"' if family_plan else ""
-  prices+=f'<article class="{card_class}"><div class="plan-title"><h3>{name}</h3><span class="limited-price">{c["limitedprice"]}</span></div><p{desc_class}>{desc}</p><div class="amount"><small>{c["yearly"]}</small><div class="billing-price"><strong>{currency}{year}</strong><span>{c["year"]}</span></div></div><div class="lifetime"><span>{c["once"]}</span><b>{currency}{once}</b></div><div class="plan-benefits"><p>{c["includesfree"]}</p><ul>{premium_items}</ul></div></article>'
+  prices+=f'<article class="{card_class}"><div class="plan-title"><h3>{name}</h3><span class="limited-price">{c["storelabel"]}</span></div><p{desc_class}>{desc}</p><div class="amount"><small>{c["yearly"]}</small><div class="billing-price"><strong>{currency}{year}</strong><span>{c["year"]}</span></div></div><div class="lifetime"><span>{c["once"]}</span><b>{currency}{once}</b></div><div class="plan-benefits"><p>{c["includesfree"]}</p><ul>{premium_items}</ul></div></article>'
  faq=''.join(f'<details><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>' for q,a in c['questions'])
  guide = REDEMPTION[lang]
  guide_url = url(REDEMPTION_PAGE)
